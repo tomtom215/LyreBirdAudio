@@ -3150,7 +3150,10 @@ parse_arguments() {
 # Main execution
 main() {
     detect_colors
-    ensure_log_directory
+    # A non-writable log directory (any non-root run) is not fatal: the result
+    # is recorded in LOG_DIR_WRITABLE and log() then uses FALLBACK_LOG_FILE.
+    # Without the guard, `set -e` aborted here before --help could be parsed.
+    ensure_log_directory || true
     parse_arguments "$@"
 
     log INFO "Diagnostic started from ${SCRIPT_DIR} (version ${SCRIPT_VERSION}, mode: ${COMMAND}, init: ${INIT_SYSTEM})"

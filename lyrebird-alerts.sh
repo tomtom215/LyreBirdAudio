@@ -901,6 +901,7 @@ COMMANDS:
     config              Show current configuration
     setup               Interactive configuration setup
     help                Show this help message
+    version             Show version and exit
 
 SEND OPTIONS:
     --level <level>     Alert level: info, warning, error, critical
@@ -1212,6 +1213,9 @@ main() {
             ;;
         help|--help|-h)
             show_help
+            ;;
+        version|--version|-v)
+            echo "${SCRIPT_NAME} v${SCRIPT_VERSION}"
             ;;
         *)
             echo "Unknown command: $command"
