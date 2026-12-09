@@ -623,3 +623,20 @@ DFEOF
         false
     fi
 }
+
+# ============================================================================
+# Startup without a writable log directory
+# ============================================================================
+
+@test "--help works when the log directory cannot be created" {
+    # A regular file as the parent makes `mkdir -p` fail for every user, root
+    # included, so ensure_log_directory returns non-zero on any runner. The
+    # script must fall back to its per-user log instead of dying under set -e
+    # before the arguments are parsed.
+    : >"$TEST_TMP/not-a-dir"
+    run env HOME="$TEST_TMP" DIAGNOSTIC_LOG_FILE="$TEST_TMP/not-a-dir/logs/diag.log" \
+        bash "$PROJECT_ROOT/lyrebird-diagnostics.sh" --help
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"lyrebird-diagnostics.sh"* ]]
+    [[ "$output" == *"--help"* ]]
+}
