@@ -5283,6 +5283,7 @@ Options:
     -n, --name NAME      Multiplex stream name [default: all_mics]
     -d, --debug          Enable debug output
     -h, --help           Show this help message
+    -v, --version        Show version and exit
 
 Environment Variables:
     MULTIPLEX_FILTER_TYPE    Multiplex audio filter type [default: amix]
@@ -5391,6 +5392,10 @@ parse_arguments() {
                 ;;
             -h | --help)
                 show_help
+                exit 0
+                ;;
+            -v | --version)
+                echo "MediaMTX Stream Manager v${VERSION}"
                 exit 0
                 ;;
             -*)
